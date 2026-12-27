@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- One route (`src/routes/index.tsx`) serves both views: `?t=<track id>` renders the audio player, otherwise the storefront. Why: printed QR codes point at the site root with only a query parameter.
+- The site must also run as plain static files: `bun run build:static` writes them to `dist/client` (build output directory for Cloudflare Pages). Keep everything client-renderable; no server functions or server routes. Why: the user hosts on Cloudflare Pages.
+- Media the pages show lives in `public/` (not CDN asset pointers). Why: `/__l5e/` asset URLs only resolve on Lovable hosting.
+- `public/tracks.json` follows `tracks.schema.json` (object keyed by track id); `src/lib/tracks.ts` is the only reader. Never overwrite `public/audio/`, `public/qr_codes/`, `public/tracks.json`, `data/`, `pipeline/` or `schemas/`.
+- Brand colors and fonts are tokens in `src/styles.css`; book covers, wordmark and waveforms are drawn in code (`src/components/brand`), not images.

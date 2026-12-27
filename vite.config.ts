@@ -9,10 +9,16 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// `bun run build:static` sets STATIC_EXPORT=1 and writes a fully static site to dist/client
+// (index.html + assets + everything in public/), ready for static hosts such as Cloudflare
+// Pages. The default build is unchanged.
+const staticExport = process.env["STATIC_EXPORT"] === "1";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(staticExport ? { spa: { enabled: true, prerender: { outputPath: "/index.html" } } } : {}),
   },
 });

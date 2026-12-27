@@ -1,0 +1,110 @@
+{
+  "a1-04a": {
+    "id": "a1-04a",
+    "pair_id": "a1-04b",
+    "book": "TalkFirst Book 1",
+    "level": "A1",
+    "chapter": 1,
+    "scene_number": "04",
+    "scene_title": "Wake-Up Routine",
+    "speed_mode": "clear",
+    "speed_label": "Clear Speed",
+    "audio_url": "/audio/a1-04a.mp3",
+    "qr_url": "/qr_codes/a1-04a.svg",
+    "duration_sec": 30.04,
+    "lines": [
+      {
+        "speaker": "Narrator",
+        "text": "Sara wakes up at six thirty every morning."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "First, she turns off her alarm."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "Then she opens the window and makes her bed."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "She goes to the kitchen and drinks a cup of tea with milk."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "After that, she takes a shower and gets dressed."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "At seven fifteen, she is ready for work."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What time does she wake up?",
+        "a": "She wakes up at six thirty."
+      },
+      {
+        "q": "What does she do first?",
+        "a": "First, she turns off her alarm."
+      },
+      {
+        "q": "What does she drink in the morning?",
+        "a": "She drinks a cup of tea with milk."
+      }
+    ]
+  },
+  "a1-04b": {
+    "id": "a1-04b",
+    "pair_id": "a1-04a",
+    "book": "TalkFirst Book 1",
+    "level": "A1",
+    "chapter": 1,
+    "scene_number": "04",
+    "scene_title": "Wake-Up Routine",
+    "speed_mode": "fast",
+    "speed_label": "Faster Natural",
+    "audio_url": "/audio/a1-04b.mp3",
+    "qr_url": "/qr_codes/a1-04b.svg",
+    "duration_sec": 20.16,
+    "lines": [
+      {
+        "speaker": "Narrator",
+        "text": "Sara wakes up at six thirty every morning."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "First, she turns off her alarm."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "Then she opens the window and makes her bed."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "She goes to the kitchen and drinks a cup of tea with milk."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "After that, she takes a shower and gets dressed."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "At seven fifteen, she is ready for work."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What time does she wake up?",
+        "a": "She wakes up at six thirty."
+      },
+      {
+        "q": "What does she do first?",
+        "a": "First, she turns off her alarm."
+      },
+      {
+        "q": "What does she drink in the morning?",
+        "a": "She drinks a cup of tea with milk."
+      }
+    ]
+  }
+}
