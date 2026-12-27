@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 type Tone = "default" | "reversed" | "cover";
 
 const TONES: Record<Tone, { talk: string; first: string; dot: string }> = {
-  default: { talk: "text-ink", first: "text-teal", dot: "bg-amber" },
-  reversed: { talk: "text-white", first: "text-mint", dot: "bg-amber" },
+  default: { talk: "text-ink", first: "text-teal", dot: "bg-ochre" },
+  reversed: { talk: "text-white", first: "text-mint", dot: "bg-ochre" },
   cover: { talk: "text-white", first: "text-white", dot: "bg-white" },
 };
 

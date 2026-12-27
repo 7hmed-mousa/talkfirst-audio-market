@@ -29,43 +29,51 @@ import { cn } from "@/lib/utils";
 
 import { CartDrawer } from "./CartDrawer";
 import { ProductArt } from "./ProductArt";
-import { StoreProvider, useStore } from "./store";
+import { useStore } from "./store";
 
 const DEMO_TRACK = "a1-04a";
 
 const NAV_LINKS = [
-  { href: "#books", label: "Books" },
-  { href: "#audio", label: "Audio" },
-  { href: "#about", label: "About" },
+  { hash: "books", label: "Books" },
+  { hash: "audio", label: "Audio" },
+  { hash: "about", label: "About" },
 ];
 
-const CONTAINER = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+export const CONTAINER = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 
-function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
+export function Eyebrow({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return <p className={cn("eyebrow text-teal", className)}>{children}</p>;
 }
 
-function Navbar() {
+export function Navbar() {
   const { currency, setCurrency, count, setCartOpen } = useStore();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className={cn(CONTAINER, "flex h-16 items-center justify-between gap-4")}>
-        <a
-          href="#top"
+        <Link
+          to="/"
+          hash="top"
           className="rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
         >
           <Wordmark className="text-[1.75rem]" />
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+            <Link
+              key={link.hash}
+              to="/"
+              hash={link.hash}
               className="text-sm font-medium text-ink transition-colors hover:text-teal focus-visible:text-teal focus-visible:outline-hidden"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -121,11 +129,13 @@ function Navbar() {
             <DropdownMenuContent align="end" className="min-w-36">
               {NAV_LINKS.map((link) => (
                 <DropdownMenuItem
-                  key={link.href}
+                  key={link.hash}
                   asChild
                   className="cursor-pointer text-sm font-medium"
                 >
-                  <a href={link.href}>{link.label}</a>
+                  <Link to="/" hash={link.hash}>
+                    {link.label}
+                  </Link>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
@@ -153,10 +163,10 @@ function Hero() {
             confidence.
           </p>
           <Button asChild size="lg" className="mt-8 h-12 px-6 text-sm font-semibold">
-            <a href="#books">
+            <Link to="/" hash="books">
               Shop the Series
               <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
+            </Link>
           </Button>
         </div>
 
@@ -178,7 +188,7 @@ function Hero() {
               aria-hidden="true"
               className="absolute top-1/2 left-1/2 aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-teal/15"
             />
-            <CoverFan className="relative mx-auto w-full max-w-xl" />
+            <CoverFan linked priority className="relative mx-auto w-full max-w-xl" />
           </div>
           <div className="eyebrow flex items-center justify-between px-5 pb-5 text-[0.625rem] text-teal sm:px-7 sm:pb-6">
             <span>01 / 02 / 03</span>
@@ -198,12 +208,18 @@ function ProductCard({ product }: { product: Product }) {
   const tone = style ? style.text : "text-teal";
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-shadow focus-within:ring-2 focus-within:ring-ring hover:shadow-book">
       <div className={cn("relative flex aspect-[5/4] items-center justify-center", tint)}>
         <span className={cn("eyebrow absolute top-4 left-4 text-[0.625rem]", tone)}>
           {product.volume}
         </span>
-        <ProductArt product={product} className={isBundle ? "max-w-[74%]" : "w-[38%]"} />
+        <ProductArt
+          product={product}
+          className={cn(
+            "transition-transform duration-300 group-hover:-translate-y-1",
+            isBundle ? "max-w-[80%]" : "w-[44%]",
+          )}
+        />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center gap-2">
@@ -218,7 +234,13 @@ function ProductCard({ product }: { product: Product }) {
           <span className="text-xs font-medium text-muted-foreground">{product.levelName}</span>
         </div>
         <h3 className="mt-3 font-display text-xl leading-tight font-semibold tracking-[-0.01em] text-balance">
-          {product.title}
+          <Link
+            to="/books/$slug"
+            params={{ slug: product.slug }}
+            className="transition-colors after:absolute after:inset-0 group-hover:text-teal focus-visible:outline-hidden"
+          >
+            {product.title}
+          </Link>
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{product.blurb}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
@@ -229,7 +251,7 @@ function ProductCard({ product }: { product: Product }) {
             size="sm"
             onClick={() => add(product.id)}
             aria-label={`Add ${product.title} to cart`}
-            className="font-semibold"
+            className="relative z-10 font-semibold"
           >
             Add to cart
             <Plus className="size-3.5" aria-hidden="true" />
@@ -443,20 +465,21 @@ function Videos() {
   );
 }
 
-function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+function FooterLink({ hash, children }: { hash: string; children: React.ReactNode }) {
   return (
     <li>
-      <a
-        href={href}
+      <Link
+        to="/"
+        hash={hash}
         className="text-sm text-white/75 transition-colors hover:text-mint focus-visible:text-mint focus-visible:outline-hidden"
       >
         {children}
-      </a>
+      </Link>
     </li>
   );
 }
 
-function Footer() {
+export function Footer() {
   return (
     <footer className="bg-ink text-white">
       <div className={cn(CONTAINER, "pt-14 pb-8")}>
@@ -469,15 +492,15 @@ function Footer() {
             <nav aria-label="Explore">
               <p className="eyebrow text-[0.625rem] text-white/50">Explore</p>
               <ul className="mt-3 space-y-2">
-                <FooterLink href="#books">Books</FooterLink>
-                <FooterLink href="#audio">QR audio</FooterLink>
-                <FooterLink href="#about">About</FooterLink>
+                <FooterLink hash="books">Books</FooterLink>
+                <FooterLink hash="audio">QR audio</FooterLink>
+                <FooterLink hash="about">About</FooterLink>
               </ul>
             </nav>
             <nav aria-label="Practice">
               <p className="eyebrow text-[0.625rem] text-white/50">Practice</p>
               <ul className="mt-3 space-y-2">
-                <FooterLink href="#videos">Latest videos</FooterLink>
+                <FooterLink hash="videos">Latest videos</FooterLink>
               </ul>
             </nav>
           </div>
@@ -494,19 +517,17 @@ function Footer() {
 /** Editorial storefront shown when the URL carries no track. */
 export function Storefront() {
   return (
-    <StoreProvider>
-      <div className="min-h-screen bg-background">
-        <Navbar />
-        <main>
-          <Hero />
-          <Bookshop />
-          <AudioSteps />
-          <Author />
-          <Videos />
-        </main>
-        <Footer />
-        <CartDrawer />
-      </div>
-    </StoreProvider>
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main>
+        <Hero />
+        <Bookshop />
+        <AudioSteps />
+        <Author />
+        <Videos />
+      </main>
+      <Footer />
+      <CartDrawer />
+    </div>
   );
 }

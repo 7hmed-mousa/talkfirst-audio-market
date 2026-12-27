@@ -483,7 +483,7 @@ function TrackPlayer({ track, pair }: { track: Track; pair: Track | null }) {
           {unavailable ? (
             <p
               role="alert"
-              className="mt-3 rounded-lg bg-background px-3 py-2.5 text-center text-xs font-medium text-terracotta ring-1 ring-terracotta/25"
+              className="mt-3 rounded-lg bg-background px-3 py-2.5 text-center text-xs font-medium text-destructive ring-1 ring-destructive/25"
             >
               This audio isn't available right now. Please try again in a moment.
             </p>

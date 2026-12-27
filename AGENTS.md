@@ -35,4 +35,5 @@ use the editor.
 - The site must also run as plain static files: `bun run build:static` writes them to `dist/client` (build output directory for Cloudflare Pages). Keep everything client-renderable; no server functions or server routes. Why: the user hosts on Cloudflare Pages.
 - Media the pages show lives in `public/` (not CDN asset pointers). Why: `/__l5e/` asset URLs only resolve on Lovable hosting.
 - `public/tracks.json` follows `tracks.schema.json` (object keyed by track id); `src/lib/tracks.ts` is the only reader. Never overwrite `public/audio/`, `public/qr_codes/`, `public/tracks.json`, `data/`, `pipeline/` or `schemas/`.
-- Brand colors and fonts are tokens in `src/styles.css`; book covers, wordmark and waveforms are drawn in code (`src/components/brand`), not images.
+- Brand colors and fonts are tokens in `src/styles.css`; the wordmark and waveforms are drawn in code (`src/components/brand`). Book covers are the user's own artwork in `public/images/covers/<level>.webp`, shown only through `BookCover`. Why: the user supplies the cover art.
+- Each product has its own page at `/books/<slug>` (`src/routes/books.$slug.tsx`), with all book copy in `src/lib/catalog.ts`; the cart and currency live in `StoreProvider` in the root route so they survive page changes.

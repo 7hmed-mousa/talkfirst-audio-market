@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { addToCart, cartCount, cartTotal, formatPrice, setQuantity } from "@/lib/catalog";
+import {
+  addToCart,
+  cartCount,
+  cartTotal,
+  formatPrice,
+  getProductBySlug,
+  setQuantity,
+} from "@/lib/catalog";
 
 describe("cart", () => {
   it("totals the cart in the chosen currency", () => {
@@ -20,5 +27,15 @@ describe("cart", () => {
   it("formats prices per currency", () => {
     expect(formatPrice(18, "USD")).toBe("$18.00");
     expect(formatPrice(2450, "EGP")).toBe("EGP 2,450");
+  });
+});
+
+describe("book pages", () => {
+  it("finds each book by its page address", () => {
+    expect(getProductBySlug("a1")?.id).toBe("book-1");
+    expect(getProductBySlug("a2")?.id).toBe("book-2");
+    expect(getProductBySlug("b1")?.id).toBe("book-3");
+    expect(getProductBySlug("bundle")?.id).toBe("bundle");
+    expect(getProductBySlug("c2")).toBeUndefined();
   });
 });

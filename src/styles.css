@@ -40,12 +40,10 @@
   --color-teal: var(--teal);
   --color-teal-strong: var(--teal-strong);
   --color-teal-soft: var(--teal-soft);
-  --color-amber: var(--amber);
-  --color-amber-soft: var(--amber-soft);
-  --color-terracotta: var(--terracotta);
-  --color-terracotta-soft: var(--terracotta-soft);
-  --color-indigo: var(--indigo);
-  --color-indigo-soft: var(--indigo-soft);
+  --color-ochre: var(--ochre);
+  --color-ochre-soft: var(--ochre-soft);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
   --color-mint: var(--mint);
   --color-white: var(--white);
   --shadow-book: var(--shadow-book);
@@ -100,16 +98,14 @@
   --sand: oklch(0.9593 0.0143 84.58); /* #F6F1E7 cards and strips */
   --ink: oklch(0.2541 0.0092 159.38); /* #1F2421 text and footer */
   --teal: oklch(0.5109 0.0861 186.39); /* #0F766E primary action */
-  --amber: oklch(0.6658 0.1574 58.32); /* #D97706 A1 */
-  --terracotta: oklch(0.5534 0.1739 38.4); /* #C2410C A2 */
-  --indigo: oklch(0.4568 0.2146 277.02); /* #4338CA B1 */
+  --ochre: oklch(0.6298 0.1232 69.86); /* #B87A24 Book 1 (A1) */
+  --navy: oklch(0.3462 0.0736 256.04); /* #1E3A5F Book 3 (B1); Book 2 (A2) uses teal */
   --mint: oklch(0.8549 0.1251 181.07); /* #5EEAD4 reversed wordmark */
   --white: oklch(1 0 0);
 
-  --amber-soft: color-mix(in oklab, var(--amber) 16%, var(--cream));
-  --terracotta-soft: color-mix(in oklab, var(--terracotta) 13%, var(--cream));
-  --indigo-soft: color-mix(in oklab, var(--indigo) 11%, var(--cream));
-  --teal-soft: color-mix(in oklab, var(--teal) 12%, var(--cream));
+  --ochre-soft: oklch(0.9693 0.0176 81.33); /* #FBF4E8 */
+  --teal-soft: oklch(0.9591 0.0109 182.87); /* #EAF4F2 */
+  --navy-soft: oklch(0.9535 0.008 253.85); /* #ECF0F5 */
   --teal-strong: color-mix(in oklab, var(--teal) 86%, var(--ink));
 
   --shadow-book: 0 1px 1px color-mix(in oklab, var(--ink) 18%, transparent),
@@ -136,10 +132,10 @@
   --border: color-mix(in oklab, var(--ink) 13%, var(--cream));
   --input: color-mix(in oklab, var(--ink) 18%, var(--cream));
   --ring: var(--teal);
-  --chart-1: var(--amber);
+  --chart-1: var(--ochre);
   --chart-2: var(--teal);
-  --chart-3: var(--indigo);
-  --chart-4: var(--terracotta);
+  --chart-3: var(--navy);
+  --chart-4: var(--ink);
   --chart-5: var(--mint);
   --sidebar: var(--sand);
   --sidebar-foreground: var(--ink);

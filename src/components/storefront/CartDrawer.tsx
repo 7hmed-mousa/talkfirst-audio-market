@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -50,7 +51,9 @@ export function CartDrawer() {
               Your cart is empty. Pick the book that matches your level to get started.
             </p>
             <Button asChild variant="outline" onClick={() => setCartOpen(false)}>
-              <a href="#books">Browse the books</a>
+              <Link to="/" hash="books">
+                Browse the books
+              </Link>
             </Button>
           </div>
         ) : (
