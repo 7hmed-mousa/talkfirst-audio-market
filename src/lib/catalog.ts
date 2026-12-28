@@ -9,7 +9,7 @@ export type ProductSlug = "a1" | "a2" | "b1" | "bundle";
 export interface Product {
   id: ProductId;
   volume: string;
-  /** Level shown on the pill; the bundle spans all three. */
+  /** Level shown beside the title; the bundle spans all three. */
   level: Level | "A1–B1";
   levelName: string;
   title: string;
@@ -37,7 +37,7 @@ export const PRODUCTS: Product[] = [
     level: "A1",
     levelName: "Beginner",
     title: "Daily Life & Self-Expression",
-    blurb: "Start with the phrases you need for home, routines and talking about yourself.",
+    blurb: "Home, routines and talking about yourself.",
     price: { USD: 18, EGP: 200 },
     slug: "a1",
     description:
@@ -63,7 +63,7 @@ export const PRODUCTS: Product[] = [
     level: "A2",
     levelName: "Elementary",
     title: "Everyday Life & Customer Service",
-    blurb: "Get comfortable in shops, cafés and everyday service conversations.",
+    blurb: "Shops, cafés and everyday service.",
     price: { USD: 20, EGP: 300 },
     slug: "a2",
     description:
@@ -89,7 +89,7 @@ export const PRODUCTS: Product[] = [
     level: "B1",
     levelName: "Intermediate",
     title: "Customer Care & Problem Solving",
-    blurb: "Handle requests, complaints and solutions with calm, natural English.",
+    blurb: "Requests, complaints and calm solutions.",
     price: { USD: 22, EGP: 450 },
     slug: "b1",
     description:
@@ -113,7 +113,7 @@ export const PRODUCTS: Product[] = [
     level: "A1–B1",
     levelName: "All 3 books",
     title: "Complete Bundle",
-    blurb: "The full series from A1 to B1, with QR audio for every lesson.",
+    blurb: "The full series, A1 to B1, with QR audio.",
     price: { USD: 49, EGP: 800 },
     slug: "bundle",
     description:

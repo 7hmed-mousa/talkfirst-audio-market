@@ -45,8 +45,15 @@
   --color-navy: var(--navy);
   --color-navy-soft: var(--navy-soft);
   --color-mint: var(--mint);
+  --color-plinth: var(--plinth);
+  --color-stone: var(--stone);
+  --color-body: var(--body);
   --color-white: var(--white);
-  --shadow-book: var(--shadow-book);
+  --shadow-book:
+    0 1px 1px color-mix(in oklab, var(--ink) 14%, transparent),
+    0 3px 6px -2px color-mix(in oklab, var(--ink) 16%, transparent),
+    0 12px 20px -10px color-mix(in oklab, var(--ink) 24%, transparent),
+    0 28px 40px -24px color-mix(in oklab, var(--ink) 30%, transparent);
   --shadow-card: var(--shadow-card);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -102,15 +109,20 @@
   --navy: oklch(0.3462 0.0736 256.04); /* #1E3A5F Book 3 (B1); Book 2 (A2) uses teal */
   --mint: oklch(0.8549 0.1251 181.07); /* #5EEAD4 reversed wordmark */
   --white: oklch(1 0 0);
+  --plinth: oklch(0.9535 0.0131 82.4); /* #F4EFE6 surface under a cover */
+  --stone: oklch(0.5574 0.009 139.44); /* #717570 eyebrows and small labels */
+  --body: oklch(0.4192 0.0071 153.59); /* #4A4E4B body text */
 
   --ochre-soft: oklch(0.9693 0.0176 81.33); /* #FBF4E8 */
   --teal-soft: oklch(0.9591 0.0109 182.87); /* #EAF4F2 */
   --navy-soft: oklch(0.9535 0.008 253.85); /* #ECF0F5 */
   --teal-strong: color-mix(in oklab, var(--teal) 86%, var(--ink));
 
-  --shadow-book: 0 1px 1px color-mix(in oklab, var(--ink) 18%, transparent),
+  --shadow-book:
+    0 1px 1px color-mix(in oklab, var(--ink) 18%, transparent),
     0 14px 28px -10px color-mix(in oklab, var(--ink) 38%, transparent);
-  --shadow-card: 0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent),
+  --shadow-card:
+    0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent),
     0 12px 32px -18px color-mix(in oklab, var(--ink) 22%, transparent);
 
   --background: var(--cream);
@@ -177,6 +189,16 @@
   font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+/* Very soft ambient tint behind the covers in the top banner. */
+@utility ambient-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--teal-soft) 90%, transparent),
+    color-mix(in oklab, var(--ochre-soft) 45%, transparent) 55%,
+    transparent
+  );
 }

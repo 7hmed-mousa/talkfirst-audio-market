@@ -80,7 +80,7 @@ export function CoverFan({
             params={{ slug: COVERS[level].slug }}
             aria-label={`View ${COVERS[level].title}`}
             className={cn(
-              "absolute w-[36%] rounded-[2.5%] transition-transform duration-300 hover:z-10 hover:-translate-y-2 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden",
+              "absolute w-[36%] rounded-[2.5%] transition-transform duration-300 ease-out hover:z-10 hover:-translate-y-2 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden",
               position,
             )}
           >
